@@ -6,13 +6,18 @@ function MiniCalendar({ completions }) {
     const date = new Date(today);
     date.setDate(today.getDate() - i);
 
-    const dateString = date.toISOString().split("T")[0];
+    const completed = completions.some((completion) => {
+      return (
+        new Date(completion).toISOString().split("T")[0] ===
+        date.toISOString().split("T")[0]
+      );
+    });
 
     last7Days.push({
-      label: date.toLocaleDateString("en-US", {
+      day: date.toLocaleDateString("en-US", {
         weekday: "short",
-      })[0],
-      completed: completions.includes(dateString),
+      }),
+      completed,
     });
   }
 
@@ -26,14 +31,13 @@ function MiniCalendar({ completions }) {
         {last7Days.map((day, index) => (
           <div
             key={index}
-            className={`w-10 h-10 rounded-full flex items-center justify-center font-medium text-white
-              ${
-                day.completed
-                  ? "bg-green-500"
-                  : "bg-gray-300 text-gray-700"
-              }`}
+            className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
+              day.completed
+                ? "bg-green-600"
+                : "bg-gray-300 text-gray-700"
+            }`}
           >
-            {day.label}
+            {day.day[0]}
           </div>
         ))}
       </div>

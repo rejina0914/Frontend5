@@ -1,24 +1,25 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import Header from "./components/Header";
 import HabitList from "./components/HabitList";
 import Form from "./components/Form";
 import Footer from "./components/Footer";
-import habitsData from "./data/habits";
 
 function App() {
-  const [habits, setHabits] = useState(habitsData);
+  const [habits, setHabits] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const today = new Date().toISOString().split("T")[0];
-
-    const updatedHabits = habits.map((habit) => ({
-      habit,
-      completions: habit.completions.filter(
-        (date) => date <= today
-      ),
-    }));
-
-    setHabits(updatedHabits);
+    axios
+      .get("http://localhost:3000/api/habits")
+      .then((response) => {
+        setHabits(response.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setLoading(false);
+      });
   }, []);
 
   return (
@@ -26,12 +27,20 @@ function App() {
       <Header />
 
       <main className="max-w-6xl mx-auto p-6">
-        <Form habits={habits} setHabits={setHabits} />
 
-        <HabitList
-          habits={habits}
-          setHabits={setHabits}
-        />
+        {loading ? (
+          <h2 className="text-center text-xl">Loading Habits...</h2>
+        ) : (
+          <>
+            <Form habits={habits} setHabits={setHabits} />
+
+            <HabitList
+              habits={habits}
+              setHabits={setHabits}
+            />
+          </>
+        )}
+
       </main>
 
       <Footer />

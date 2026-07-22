@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 
 function Form({ habits, setHabits }) {
   const [habitName, setHabitName] = useState("");
@@ -9,19 +10,22 @@ function Form({ habits, setHabits }) {
 
     if (habitName.trim() === "") return;
 
-    const newHabit = {
-      id: Date.now(),
-      name: habitName,
-      frequency,
-      completions: [],
-    };
+    axios
+      .post("http://localhost:3000/api/habits", {
+        name: habitName,
+        frequency: frequency,
+      })
+      .then((response) => {
+        setHabits([...habits, response.data]);
 
-    setHabits([...habits, newHabit]);
+        alert("Habit Added!");
 
-    alert("Habit Added!");
-
-    setHabitName("");
-    setFrequency("Daily");
+        setHabitName("");
+        setFrequency("Daily");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   return (
