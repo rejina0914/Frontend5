@@ -5,6 +5,7 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 
 const HabitRoutes = require("./routes/HabitRoutes");
+const AuthRoutes = require("./routes/AuthRoutes");
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Server Running...");
 });
+
+app.use("/api/auth", AuthRoutes);
 
 app.use("/api/habits", HabitRoutes);
 

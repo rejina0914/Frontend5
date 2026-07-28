@@ -5,27 +5,38 @@ function Form({ habits, setHabits }) {
   const [habitName, setHabitName] = useState("");
   const [frequency, setFrequency] = useState("Daily");
 
-  const handleSubmit = (e) => {
+  const token = localStorage.getItem("token");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (habitName.trim() === "") return;
 
-    axios
-      .post("http://localhost:3000/api/habits", {
-        name: habitName,
-        frequency: frequency,
-      })
-      .then((response) => {
-        setHabits([...habits, response.data]);
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/api/habits",
+        {
+          name: habitName,
+          frequency: frequency,
+        },
+        {
+          headers: {
+            Authorization: token,
+          },
+        }
+      );
 
-        alert("Habit Added!");
+      setHabits([...habits, response.data]);
 
-        setHabitName("");
-        setFrequency("Daily");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+      alert("Habit Added!");
+
+      setHabitName("");
+      setFrequency("Daily");
+
+    } catch (error) {
+      console.log(error);
+      alert("Unable to add habit");
+    }
   };
 
   return (

@@ -2,35 +2,53 @@ const express = require("express");
 const router = express.Router();
 
 const Habit = require("../models/Habit");
+const auth = require("../middleware/auth");
 
-router.get("/", async (req, res) => {
+router.get("/", auth, async (req, res) => {
   try {
-    const habits = await Habit.find();
+    const habits = await Habit.find({
+      userId: req.user.id,
+    });
+
     res.json(habits);
+
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(500).json({
+      message: err.message,
+    });
   }
 });
 
-
-router.post("/", async (req, res) => {
+router.post("/", auth, async (req, res) => {
   try {
+
     const newHabit = new Habit({
       name: req.body.name,
       frequency: req.body.frequency,
+      completions: [],
+      userId: req.user.id,
     });
 
     const savedHabit = await newHabit.save();
 
-    res.json(savedHabit);
+    res.status(201).json(savedHabit);
+
   } catch (err) {
-    res.status(500).json({ message: err.message });
+
+    res.status(500).json({
+      message: err.message,
+    });
+
   }
 });
 
-router.post("/:id/complete", async (req, res) => {
+router.post("/:id/complete", auth, async (req, res) => {
   try {
-    const habit = await Habit.findById(req.params.id);
+
+    const habit = await Habit.findOne({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
 
     if (!habit) {
       return res.status(404).json({
@@ -60,13 +78,21 @@ router.post("/:id/complete", async (req, res) => {
     });
 
   } catch (err) {
-    res.status(500).json({ message: err.message });
+
+    res.status(500).json({
+      message: err.message,
+    });
+
   }
 });
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", auth, async (req, res) => {
   try {
-    const deletedHabit = await Habit.findByIdAndDelete(req.params.id);
+
+    const deletedHabit = await Habit.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
 
     if (!deletedHabit) {
       return res.status(404).json({
@@ -79,13 +105,21 @@ router.delete("/:id", async (req, res) => {
     });
 
   } catch (err) {
-    res.status(500).json({ message: err.message });
+
+    res.status(500).json({
+      message: err.message,
+    });
+
   }
 });
 
-router.get("/:id/history", async (req, res) => {
+router.get("/:id/history", auth, async (req, res) => {
   try {
-    const habit = await Habit.findById(req.params.id);
+
+    const habit = await Habit.findOne({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
 
     if (!habit) {
       return res.status(404).json({
@@ -96,7 +130,11 @@ router.get("/:id/history", async (req, res) => {
     res.json(habit.completions);
 
   } catch (err) {
-    res.status(500).json({ message: err.message });
+
+    res.status(500).json({
+      message: err.message,
+    });
+
   }
 });
 

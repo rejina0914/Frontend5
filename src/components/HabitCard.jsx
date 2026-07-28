@@ -2,6 +2,7 @@ import axios from "axios";
 import MiniCalendar from "./MiniCalendar";
 
 function HabitCard({ habit, habits, setHabits }) {
+  const token = localStorage.getItem("token");
 
   const calculateStreak = () => {
     if (habit.completions.length === 0) return 0;
@@ -35,40 +36,56 @@ function HabitCard({ habit, habits, setHabits }) {
       new Date().toISOString().split("T")[0]
   );
 
-  // Complete Habit
-  const completeHabit = () => {
-    axios
-      .post(`http://localhost:3000/api/habits/${habit._id}/complete`)
-      .then((response) => {
+  const completeHabit = async () => {
+    try {
+      const response = await axios.post(
+        `http://localhost:3000/api/habits/${habit._id}/complete`,
+        {},
+        {
+          headers: {
+            Authorization: token,
+          },
+        }
+      );
 
-        const updatedHabits = habits.map((h) => {
-          if (h._id === habit._id) {
-            return {
-              ...h,
-              completions: response.data.completions,
-            };
-          }
+      const updatedHabits = habits.map((h) => {
+        if (h._id === habit._id) {
+          return {
+            ...h,
+            completions: response.data.completions,
+          };
+        }
 
-          return h;
-        });
-
-        setHabits(updatedHabits);
-      })
-      .catch((error) => {
-        console.log(error);
+        return h;
       });
+
+      setHabits(updatedHabits);
+
+    } catch (error) {
+      console.log(error);
+      alert("Unable to complete habit");
+    }
   };
 
-  // Delete Habit
-  const deleteHabit = () => {
-    axios
-      .delete(`http://localhost:3000/api/habits/${habit._id}`)
-      .then(() => {
-        setHabits(habits.filter((h) => h._id !== habit._id));
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+  const deleteHabit = async () => {
+    try {
+      await axios.delete(
+        `http://localhost:3000/api/habits/${habit._id}`,
+        {
+          headers: {
+            Authorization: token,
+          },
+        }
+      );
+
+      setHabits(
+        habits.filter((h) => h._id !== habit._id)
+      );
+
+    } catch (error) {
+      console.log(error);
+      alert("Unable to delete habit");
+    }
   };
 
   return (
@@ -100,7 +117,8 @@ function HabitCard({ habit, habits, setHabits }) {
       <button
         onClick={deleteHabit}
         className="mt-3 ml-3 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg"
-      >Delete
+      >
+        Delete
       </button>
 
       <MiniCalendar completions={habit.completions} />
