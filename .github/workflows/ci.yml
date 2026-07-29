@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - Week6
 
 jobs:
   build:
