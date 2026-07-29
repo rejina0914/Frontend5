@@ -13,8 +13,7 @@ function Form({ habits, setHabits }) {
     if (habitName.trim() === "") return;
 
     try {
-      const response = await axios.post(
-        "http://localhost:3000/api/habits",
+      const response = await axios.post("https://habit-tracker-api-5iud.onrender.com/api/habits",
         {
           name: habitName,
           frequency: frequency,

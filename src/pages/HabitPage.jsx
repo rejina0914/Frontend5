@@ -18,8 +18,7 @@ function HabitPage() {
 
   const fetchHabits = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:3000/api/habits",
+      const response = await axios.get("https://habit-tracker-api-5iud.onrender.com/api/habits", 
         {
           headers: {
             Authorization: token,

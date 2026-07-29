@@ -32,7 +32,7 @@ function Register() {
     }
 
     try {
-      await axios.post("http://localhost:3000/api/auth/register", {
+      await axios.post("https://habit-tracker-api-5iud.onrender.com/api/auth/register", {
         username: formData.username,
         email: formData.email,
         password: formData.password,

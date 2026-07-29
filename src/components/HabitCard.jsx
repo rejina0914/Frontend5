@@ -30,16 +30,17 @@ function HabitCard({ habit, habits, setHabits }) {
 
   const streak = calculateStreak();
 
+  // Week 6 Timezone Fix
+  const today = new Date().toISOString().split("T")[0];
+
   const completedToday = habit.completions.some(
-    (d) =>
-      new Date(d).toISOString().split("T")[0] ===
-      new Date().toISOString().split("T")[0]
+    (date) => new Date(date).toISOString().split("T")[0] === today
   );
 
   const completeHabit = async () => {
     try {
       const response = await axios.post(
-        `http://localhost:3000/api/habits/${habit._id}/complete`,
+        `https://habit-tracker-api-5iud.onrender.com/api/habits/${habit._id}/complete`,
         {},
         {
           headers: {
@@ -60,7 +61,6 @@ function HabitCard({ habit, habits, setHabits }) {
       });
 
       setHabits(updatedHabits);
-
     } catch (error) {
       console.log(error);
       alert("Unable to complete habit");
@@ -70,7 +70,7 @@ function HabitCard({ habit, habits, setHabits }) {
   const deleteHabit = async () => {
     try {
       await axios.delete(
-        `http://localhost:3000/api/habits/${habit._id}`,
+        `https://habit-tracker-api-5iud.onrender.com/api/habits/${habit._id}`,
         {
           headers: {
             Authorization: token,
@@ -81,7 +81,6 @@ function HabitCard({ habit, habits, setHabits }) {
       setHabits(
         habits.filter((h) => h._id !== habit._id)
       );
-
     } catch (error) {
       console.log(error);
       alert("Unable to delete habit");

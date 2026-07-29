@@ -24,7 +24,7 @@ function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        "https://habit-tracker-api-5iud.onrender.com/api/auth/login",
         formData
       );
 
@@ -86,12 +86,7 @@ function Login() {
                 Password
               </label>
 
-              <input
-                type="password"
-                name="password"
-                placeholder="Enter your password"
-                value={formData.password}
-                onChange={handleChange}
+              <input type="password" name="password" placeholder="Enter your password" value={formData.password} onChange={handleChange}
                 className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 required
               />
