@@ -6,6 +6,10 @@ const connectDB = require("./config/db");
 
 const HabitRoutes = require("./routes/HabitRoutes");
 const AuthRoutes = require("./routes/AuthRoutes");
+const AIRoutes = require("./routes/AIRoutes");
+
+console.log("AIRoutes:", AIRoutes);
+console.log("AIRoutes type:", typeof AIRoutes);
 
 const app = express();
 
@@ -19,8 +23,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", AuthRoutes);
-
 app.use("/api/habits", HabitRoutes);
+app.use("/api/ai", AIRoutes);
 
 const PORT = process.env.PORT || 3000;
 
