@@ -4,8 +4,6 @@ HabitLoop is a full-stack MERN habit tracking application that helps users build
 
 The application also includes an AI-powered Habit Coach that provides personalised motivational advice based on the user's habits and current streaks.
 
----
-
 ## Live Application
 
 ### Frontend
@@ -16,7 +14,6 @@ https://imaginative-florentine-08ddda.netlify.app
 
 https://habit-tracker-api-5iud.onrender.com
 
----
 
 ## Features
 
@@ -71,7 +68,6 @@ https://habit-tracker-api-5iud.onrender.com
 - Backend dependency installation
 - Production deployment
 
----
 
 # Technology Stack
 
@@ -108,63 +104,3 @@ https://habit-tracker-api-5iud.onrender.com
 - GitHub Actions
 - GitHub
 
----
-
-# Project Structure
-
-```text
-WorkshopSummerClass/
-└── frontend/
-    │
-    ├── .github/
-    │   └── workflows/
-    │       └── ci.yml
-    │
-    ├── backend/
-    │   ├── config/
-    │   │   └── db.js
-    │   │
-    │   ├── controllers/
-    │   │   └── aicontrollers.js
-    │   │
-    │   ├── middleware/
-    │   │   └── auth.js
-    │   │
-    │   ├── models/
-    │   │   ├── Habit.js
-    │   │   └── User.js
-    │   │
-    │   ├── routes/
-    │   │   ├── AuthRoutes.js
-    │   │   ├── HabitRoutes.js
-    │   │   └── AIRoutes.js
-    │   │
-    │   ├── .env
-    │   ├── package.json
-    │   └── server.js
-    │
-    ├── public/
-    │
-    ├── src/
-    │   ├── components/
-    │   │   ├── Footer.jsx
-    │   │   ├── Form.jsx
-    │   │   ├── HabitCard.jsx
-    │   │   ├── HabitList.jsx
-    │   │   ├── Header.jsx
-    │   │   ├── MiniCalendar.jsx
-    │   │   └── ProtectedRoute.jsx
-    │   │
-    │   ├── pages/
-    │   │   ├── HabitPage.jsx
-    │   │   ├── Login.jsx
-    │   │   └── Register.jsx
-    │   │
-    │   ├── App.jsx
-    │   └── main.jsx
-    │
-    ├── .gitignore
-    ├── index.html
-    ├── package.json
-    ├── package-lock.json
-    └── vite.config.js
